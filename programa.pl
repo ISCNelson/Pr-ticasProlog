@@ -227,27 +227,3 @@ verificar_multa(Alumno) :-
 %% 8. CASOS DE PRUEBA AUTOMATICOS (sin teclear nada)
 %% Ejecutar con:  ?- caso1.   y   ?- caso2.
 %% ---------------------------------------------------------------------
-
-caso1 :-
-    write('--- CASO 1: libros de PROGRAMACION ---'), nl,
-    listar_categoria(programacion),
-    write('Disponibles de programacion: '),
-    todos_disponibles(programacion, L), write(L), nl,
-    write('Ing. disponibles antes de 2014: '),
-    findall(T, libro_ing_disponible_antes(2014, T), L2), write(L2), nl,
-    write('Puede maria pedir l01? '),
-    ( puede_pedir(maria, l01) -> write(si) ; write(no) ), nl,
-    write('Puede ana pedir l03? '),
-    ( puede_pedir(ana, l03) -> write(si) ; write(no) ), nl.
-
-caso2 :-
-    write('--- CASO 2: MATEMATICAS y multas ---'), nl,
-    listar_categoria(matematicas),
-    write('Disponibles de matematicas: '),
-    todos_disponibles(matematicas, L), write(L), nl,
-    write('Multa de ana: '), verificar_multa(ana),
-    write('Multa de luis: '), verificar_multa(luis),
-    write('Puede luis pedir l06? '),
-    ( puede_pedir(luis, l06) -> write(si) ; write(no) ), nl,
-    write('Libros recientes (despues de 2012) disponibles: '),
-    findall(T, libro_reciente(2012, T), L3), write(L3), nl.
